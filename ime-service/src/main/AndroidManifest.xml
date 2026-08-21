@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Library manifest for the `ime-service` module (SRS §3.2: the
+  `nimbuskey-ime` component). This merges automatically into the `:app`
+  module's final manifest because `:app` depends on this module — no
+  duplicate <service> declaration is needed in app/src/main/AndroidManifest.xml.
+
+  The service is intentionally the ONLY component this module declares.
+  Per SRS §13.14 ("No exported Activity/Service/BroadcastReceiver
+  components beyond the mandatory InputMethodService declaration"), no
+  other exported components are introduced here.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      Phase 3B: required for the language-packs Edge Function client
+      (LanguagePackApi) and the model-artifact download worker
+      (LanguagePackDownloadWorker), both of which make HTTPS calls
+      (SRS §12.1 "TLS 1.3 only", §7.3).
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application>
+
+        <!--
+          Phase 3B: WorkManager's default ContentProvider-based initializer
+          constructs Worker instances with their no-arg constructor, which
+          cannot satisfy LanguagePackDownloadWorker's @Inject dependencies
+          (SRS §7.3, §4.2 "Background jobs (client): WorkManager"). It is
+          removed here so NimbusKeyApplication (Configuration.Provider,
+          HiltWorkerFactory) is the sole source of WorkManager configuration
+          — matching this module's existing "no duplicate/competing
+          component declarations" convention.
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
+        <!--
+          NimbusKeyImeService (InputMethodService, SRS §5.1).
+
+          android:exported="true" is required so the system's IME framework
+          can bind to this service (mandatory for any third-party keyboard
+          on API 31+, which requires an explicit exported value). This is
+          safe: android:permission restricts binding to callers holding
+          BIND_INPUT_METHOD, which only the Android system holds.
+        -->
+        <service
+            android:name="com.nimbuskey.ime.NimbusKeyImeService"
+            android:exported="true"
+            android:label="@string/ime_service_label"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method" />
+        </service>
+
+    </application>
+
+</manifest>

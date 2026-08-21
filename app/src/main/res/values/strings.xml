@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NimbusKey</string>
+
+    <!-- Settings screen (PRD §6.1.14, SRS §14.1) -->
+    <string name="settings_title">NimbusKey</string>
+
+    <!-- Keyboard enablement status section -->
+    <string name="settings_keyboard_status_heading">Keyboard status</string>
+    <string name="settings_keyboard_status_not_enabled">NimbusKey isn\'t enabled yet</string>
+    <string name="settings_keyboard_status_enabled_not_default">NimbusKey is enabled, but isn\'t your active keyboard</string>
+    <string name="settings_keyboard_status_active">NimbusKey is your active keyboard</string>
+    <string name="settings_action_enable_keyboard">Enable in system settings</string>
+    <string name="settings_action_switch_keyboard">Switch keyboard</string>
+
+    <!-- Language entry section (PRD 6.1.2, 3.17; SRS 14.1) -->
+    <string name="settings_language_heading">Language</string>
+    <string name="settings_language_subtitle">Choose which languages NimbusKey translates between</string>
+    <string name="settings_action_open_language_selection">Open language selection</string>
+
+    <!-- Language packs / offline models entry section (PRD §18.7, §5.1; Phase 3B) -->
+    <string name="settings_language_packs_heading">Offline languages</string>
+    <string name="settings_language_packs_subtitle">Download language packs to translate without an internet connection</string>
+    <string name="settings_action_open_language_downloads">Manage offline languages</string>
+
+    <!-- Keyboard preferences section -->
+    <string name="settings_preferences_heading">Typing feedback</string>
+    <string name="settings_pref_haptic_title">Haptic feedback</string>
+    <string name="settings_pref_haptic_subtitle">Vibrate briefly on every key press</string>
+    <string name="settings_pref_sound_title">Sound feedback</string>
+    <string name="settings_pref_sound_subtitle">Play a click sound on every key press</string>
+    <string name="settings_pref_key_preview_title">Key preview popup</string>
+    <string name="settings_pref_key_preview_subtitle">Show an enlarged preview above a pressed key</string>
+</resources>

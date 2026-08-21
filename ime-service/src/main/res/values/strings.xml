@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shown in Android Settings > System > Languages & input > Virtual keyboard -->
+    <string name="ime_service_label">NimbusKey Keyboard</string>
+    <!-- Shown as the subtype name inside the system keyboard switcher -->
+    <string name="subtype_en_us_label">English (US)</string>
+
+    <!-- Language Selection screen (PRD §6.1.2, §3.17; SRS §14.1) -->
+    <string name="language_selection_title">Language</string>
+    <string name="language_selection_tab_source">Source</string>
+    <string name="language_selection_tab_target">Target</string>
+
+    <!-- Language Downloads / Offline Models screen (PRD §18.7; SRS §14.1; Phase 3B) -->
+    <string name="language_packs_title">Offline languages</string>
+    <string name="language_packs_sync_failed">Couldn\'t check for the latest language packs.</string>
+    <string name="language_packs_retry">Retry</string>
+    <string name="language_packs_checking">Checking for available language packs…</string>
+    <string name="language_packs_empty">No language packs found</string>
+    <string name="language_packs_action_refresh">Refresh</string>
+    <string name="language_packs_action_download">Download</string>
+    <string name="language_packs_action_pause">Pause</string>
+    <string name="language_packs_action_resume">Resume</string>
+    <string name="language_packs_action_delete">Delete</string>
+    <string name="language_packs_action_retry_download">Tap to retry</string>
+    <string name="language_packs_action_redownload">Re-download</string>
+    <string name="language_packs_status_queued">Queued…</string>
+    <string name="language_packs_status_verifying">Verifying…</string>
+    <string name="language_packs_status_downloaded">Downloaded — ready for offline use</string>
+    <string name="language_packs_status_paused">Paused · %1$d%%</string>
+    <string name="language_packs_status_progress">%1$d%%</string>
+    <string name="language_packs_error_invalid">This language pack needs to be re-downloaded.</string>
+    <string name="language_packs_error_network">Download didn\'t finish — tap to resume.</string>
+    <string name="language_packs_error_server">Couldn\'t reach the language pack server.</string>
+    <string name="language_packs_error_checksum">This language pack needs to be re-downloaded.</string>
+    <string name="language_packs_error_storage_low">Not enough storage to download this language pack.</string>
+    <string name="language_packs_error_corrupted">This language pack needs to be re-downloaded.</string>
+    <string name="language_packs_error_not_found">This language pack is no longer available.</string>
+    <string name="language_packs_error_io">Something went wrong saving this language pack.</string>
+</resources>

@@ -1,0 +1,108 @@
+[versions]
+agp = "8.13.2"
+kotlin = "2.0.21"
+ksp = "2.0.21-1.0.28"
+coreKtx = "1.15.0"
+lifecycle = "2.8.7"
+savedstate = "1.2.1"
+kotlinxCoroutines = "1.9.0"
+activityCompose = "1.9.3"
+composeBom = "2024.12.01"
+hilt = "2.53.1"
+hiltNavigationCompose = "1.2.0"
+# Phase 3B (Offline Translation — SRS §7, §4.2):
+room = "2.6.1"
+workManager = "2.9.1"
+hiltWork = "1.2.0"
+okhttp = "4.12.0"
+kotlinxSerializationJson = "1.7.3"
+securityCrypto = "1.1.0-alpha06"
+onnxruntime = "1.19.2"
+
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycle" }
+androidx-savedstate-ktx = { group = "androidx.savedstate", name = "savedstate-ktx", version.ref = "savedstate" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
+# Provides the actual Dispatchers.Main implementation (an Android-Looper-backed
+# HandlerDispatcher) via kotlinx-coroutines-core's ServiceLoader-based
+# MainDispatcherFactory lookup. kotlinx-coroutines-core alone only declares
+# the Dispatchers.Main *object*; without this artifact on the runtime
+# classpath, any access to Dispatchers.Main (or Dispatchers.Main.immediate)
+# throws IllegalStateException at the moment it's first touched — see
+# KeyboardViewModel, TranslationPanelViewModel, and LanguageSelectionViewModel,
+# all of which build their CoroutineScope from Dispatchers.Main.immediate.
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
+
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+# Phase 3B UI Polish: official Material Design icon set (Translate,
+# ExpandMore/Less, Close, SwapHoriz, ...) for the Translation Panel — the
+# extended icon pack is NOT bundled with material3 and must be declared
+# explicitly, version-aligned via the Compose BOM above like every other
+# androidx.compose.* entry in this catalog.
+androidx-compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
+# Full animation module (AnimatedVisibility, fadeIn/fadeOut, expandVertically/
+# shrinkVertically, Crossfade, ...). NOT transitively provided by foundation,
+# material3, or animation-core (which only supplies the lower-level
+# Animatable/animate*AsState/tween primitives) — must be declared explicitly
+# by any module that uses these APIs directly (BUILD_REPORT.md Issue #1).
+androidx-compose-animation = { group = "androidx.compose.animation", name = "animation" }
+
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
+hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
+
+# Phase 3B — Language Pack Manager persistence (SRS §11.8 client-side
+# mirror, §7.2 manifest metadata). Plain SQLite via Room, matching the
+# "typed migrations for the evolving cache/history/model-registry schema"
+# rationale already stated for this stack choice in SRS §4.2.
+room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+
+# Phase 3B — resumable, constrained background downloads (SRS §7.3:
+# "Downloads are managed by WorkManager... resumable via HTTP range
+# requests"), with Hilt-aware worker construction (HiltWorkerFactory) so
+# LanguagePackDownloadWorker can receive its dependencies the same way
+# every other class in this codebase does (constructor injection).
+androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "workManager" }
+androidx-hilt-work = { group = "androidx.hilt", name = "hilt-work", version.ref = "hiltWork" }
+androidx-hilt-compiler = { group = "androidx.hilt", name = "hilt-compiler", version.ref = "hiltWork" }
+
+# Phase 3B — HTTP client for the `language-packs` Edge Function (list +
+# signed download URL, SRS §12.4) and the actual model-artifact download
+# (range-request support for resumability, SRS §7.3).
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+
+# Phase 3B — JSON (de)serialization for the Edge Function response DTOs
+# and the on-device manifest.json (SRS §7.2 `manifest.json`).
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+
+# Phase 3B — SRS §7.2 "stored on-device under the app's private, encrypted
+# storage directory," §13.1 "at rest... EncryptedSharedPreferences/Jetpack
+# Security Crypto." Used here for pack-registry-adjacent secrets (none
+# currently) and available for any future encrypted-file need in this
+# package without a new dependency.
+androidx-security-crypto = { group = "androidx.security", name = "security-crypto", version.ref = "securityCrypto" }
+
+# Phase 3B — on-device inference runtime for the offline translation engine
+# (SRS §4.2 "ONNX Runtime Mobile... broad device compatibility (NNAPI/GPU
+# delegate where available, CPU fallback everywhere)").
+onnxruntime-android = { group = "com.microsoft.onnxruntime", name = "onnxruntime-android", version.ref = "onnxruntime" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

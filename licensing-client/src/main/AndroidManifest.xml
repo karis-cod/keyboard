@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Library manifest for the `licensing-client` module (SRS §3.2: the
+  `licensing-client` component, Track C). Merges automatically into the
+  `:app` module's final manifest because `:app` depends on this module —
+  no duplicate declarations are needed in app/src/main/AndroidManifest.xml.
+
+  No components (Activity/Service/BroadcastReceiver) are declared here.
+  Per SRS §13.14 ("No exported Activity/Service/BroadcastReceiver
+  components beyond the mandatory InputMethodService declaration"), this
+  module only needs the network permission below to call the `licensing`
+  Edge Function (SRS §9.4 step 1).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+</manifest>

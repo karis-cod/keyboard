@@ -1,0 +1,5 @@
+- [ ] Implement path normalization in `createSignedUrlWithFallback`
+- [ ] Add logging for Original and Normalized URIs
+- [ ] Audit all storage interactions in `index.ts` to ensure normalized path usage
+- [ ] Self-audit to confirm no duplicate prefixes
+- [ ] Generate ZIP of changed files

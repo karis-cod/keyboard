@@ -1,0 +1,21 @@
+# Tasks - Advanced Productivity & Intelligence
+
+- [x] **Phase 1: Core Logic Foundation**
+    - [x] Add `DeleteWord` to `KeyboardAction.kt`
+    - [x] Expand `KeyboardInputConnector.kt` (surrounding text, bulk delete)
+    - [x] Implement new connector methods in `NimbusKeyImeService.kt`
+- [x] **Phase 2: Keyboard Intelligence (ViewModel)**
+    - [x] Implement Auto-capitalization logic
+    - [x] Implement Auto-spacing logic
+    - [x] Implement Double-space period shortcut
+    - [x] Implement Swipe delete word handling
+    - [x] Implement Number formatting
+- [x] **Phase 3: Suggestion & Learning Enhancements**
+    - [x] Add emoji suggestions to `LocalSuggestionProvider.kt`
+    - [x] Refine personal dictionary/learning logic
+- [x] **Phase 4: UI & Gesture Support**
+    - [x] Implement swipe gesture on Backspace in `KeyboardKeyButton.kt`
+    - [x] Add "Insert" button to `TranslationPanelHost.kt` (implemented in `TranslationPanelContent.kt`)
+- [x] **Phase 5: Verification & ZIP preparation**
+    - [x] Final logical verification
+    - [x] Prepare walkthrough

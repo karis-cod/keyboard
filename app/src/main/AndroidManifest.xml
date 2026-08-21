@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:name=".NimbusKeyApplication"
+        android:allowBackup="false"
+        android:label="NimbusKey"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:supportsRtl="true">
+
+        <!--
+          Launcher activity. Phase 0 shipped this as an inert placeholder;
+          Phase 1C replaces its content with the real Settings screen (SRS
+          §14.1, PRD §6.1.14 — see MainActivity.kt). The full Welcome/
+          Onboarding flow (PRD §8.1, §18.1) is a separate, later addition
+          that will become the first screen shown ahead of Settings, not a
+          replacement for this <activity> declaration.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          NimbusKeyImeService (InputMethodService, SRS §5.1) is declared in
+          the `:ime-service` module's own AndroidManifest.xml, and merges
+          into this manifest automatically via the `implementation(project(
+          ":ime-service"))` dependency in app/build.gradle.kts (Phase 1A).
+          No duplicate <service> declaration belongs here.
+        -->
+
+    </application>
+
+</manifest>

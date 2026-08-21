@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  IME subtype declaration referenced by the service's "android.view.im"
+  meta-data (SRS §3.1 Android IME framework).
+
+  Phase 1A ships a single English (US) QWERTY subtype only. Additional
+  language/layout subtypes are added as later roadmap phases introduce
+  them (PRD §3.17 Language Strategy) — adding a subtype here is a content
+  change, not an IME-layer code change, matching PRD §3.17's requirement
+  that new language pairs not require keyboard code changes.
+-->
+<input-method xmlns:android="http://schemas.android.com/apk/res/android">
+    <subtype
+        android:label="@string/subtype_en_us_label"
+        android:imeSubtypeLocale="en_US"
+        android:imeSubtypeMode="keyboard"
+        android:isAsciiCapable="true" />
+</input-method>

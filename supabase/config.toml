@@ -1,0 +1,65 @@
+# Supabase local development configuration.
+# Remaining Edge Function declarations (licensing, admin-audit — SRS
+# §4.2) are added in the phases that introduce them (Phase 5 Licensing,
+# Phase 6 Admin Dashboard). `language-packs` (Phase 3B — SRS §12.4) and
+# `translate` (Phase 4 — SRS §12.3) are registered below.
+
+project_id = "nimbuskey"
+
+[functions.language-packs]
+enabled = true
+verify_jwt = false
+# TODO(Phase 5 — Licensing): flip to verify_jwt = true and require a
+# device-scoped bearer token once Supabase Authentication issues them
+# (SRS §12.4 Auth: "device-scoped bearer token"). Left open in Phase 3B —
+# see supabase/functions/language-packs/index.ts's own TODO.
+import_map = "./functions/language-packs/deno.json"
+
+[functions.licensing]
+enabled = true
+verify_jwt = false
+# Phase 5: no [functions.licensing] block existed here at all prior to
+# this fix — unlike language-packs and translate above, both of which
+# have one. This function does its own per-endpoint auth in auth.ts
+# (POST /devices/register is intentionally pre-auth per SRS §12.2 "Auth:
+# none"; /redeem, /status, /heartbeat verify a self-issued device
+# session token there, not via Supabase's platform JWT gate) — same
+# verify_jwt=false rationale as language-packs/translate above.
+import_map = "./functions/licensing/deno.json"
+
+[functions.translate]
+enabled = true
+verify_jwt = false
+# TODO(Phase 5 — Licensing): flip to verify_jwt = true and require a
+# device-scoped bearer token once Supabase Authentication issues them
+# (SRS §12.3 Auth: "device-scoped bearer token... must be ACTIVE state;
+# validated per §9.6"). Left open here for the same reason as
+# [functions.language-packs] above — device-scoped tokens do not exist
+# yet in this codebase. See supabase/functions/translate/index.ts's own
+# note.
+# No import_map: this function has no external (npm/esm.sh) dependencies
+# today — see supabase/functions/translate/translator.ts for where a
+# future MarianMT inference call would be added, at which point an
+# import_map may become necessary depending on how that call is made.
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+
+[storage]
+enabled = true
